@@ -226,8 +226,14 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Zadanie13_GrupowanieZapisowWedlugPrzedmiotu()
     {
-        throw Niezaimplementowano(nameof(Zadanie13_GrupowanieZapisowWedlugPrzedmiotu));
+        return DaneUczelni.Zapisy
+            .Join(DaneUczelni.Przedmioty, z => z.PrzedmiotId,
+                p => p.Id, (z, p) => new { p.Nazwa, z })
+            .GroupBy(x => x.Nazwa)
+            .Select(grupa => $"{grupa.Key}, {grupa.Count()}");
+
     }
+
 
     /// <summary>
     /// Zadanie:
