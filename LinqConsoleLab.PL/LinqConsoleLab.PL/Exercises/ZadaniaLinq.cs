@@ -168,11 +168,13 @@ public sealed class ZadaniaLinq
     /// ORDER BY Nazwa
     /// OFFSET 2 ROWS FETCH NEXT 2 ROWS ONLY;
     /// </summary>
-    public IEnumerable<string> Zadanie10_DrugaStronaPrzedmiotow()
     {
-        throw Niezaimplementowano(nameof(Zadanie10_DrugaStronaPrzedmiotow));
+        return DaneUczelni.Przedmioty
+            .OrderBy(p => p.Nazwa)
+            .Skip(2)
+            .Take(2)
+            .Select(p => $"{p.Nazwa}, {p.Kategoria}");
     }
-
     /// <summary>
     /// Zadanie:
     /// Połącz studentów z zapisami po StudentId.
