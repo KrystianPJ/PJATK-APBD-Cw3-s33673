@@ -149,7 +149,11 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Zadanie09_TrzyNajnowszeZapisy()
     {
-        throw Niezaimplementowano(nameof(Zadanie09_TrzyNajnowszeZapisy));
+        return DaneUczelni.Zapisy
+            .OrderBy(z => z.DataZapisu)
+            .Take(3)
+            .Select(s => $"{s.DataZapisu}, {s.Id}, {s.PrzedmiotId}");9
+
     }
 
     /// <summary>
