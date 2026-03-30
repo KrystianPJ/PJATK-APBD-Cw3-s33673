@@ -150,11 +150,12 @@ public sealed class ZadaniaLinq
     public IEnumerable<string> Zadanie09_TrzyNajnowszeZapisy()
     {
         return DaneUczelni.Zapisy
-            .OrderBy(z => z.DataZapisu)
+            .OrderByDescending(z => z.DataZapisu)
             .Take(3)
             .Select(s => $"{s.DataZapisu}, {s.Id}, {s.PrzedmiotId}");9
 
     }
+
 
     /// <summary>
     /// Zadanie:
