@@ -118,9 +118,10 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Zadanie07_LiczbaAktywnychZapisow()
     {
-        throw Niezaimplementowano(nameof(Zadanie07_LiczbaAktywnychZapisow));
+        int aktywne = DaneUczelni.Zapisy.Count(z => z.CzyAktywny);
+        return new List<string> { aktywne.ToString() };
+        
     }
-
     /// <summary>
     /// Zadanie:
     /// Pobierz listę unikalnych miast studentów i posortuj ją rosnąco.
