@@ -292,8 +292,12 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Zadanie16_NajwyzszaOcenaKazdegoStudenta()
     {
-        throw Niezaimplementowano(nameof(Zadanie16_NajwyzszaOcenaKazdegoStudenta));
+        return DaneUczelni.Studenci
+            .Join(DaneUczelni.Zapisy.Where(z => z.OcenaKoncowa != null), s => s.Id, z => z.StudentId, (s, z) => new { s.Imie, s.Nazwisko, z.OcenaKoncowa })
+            .GroupBy(x => new { x.Imie, x.Nazwisko })
+            .Select(grupa => $"{grupa.Key.Imie} {grupa.Key.Nazwisko}, {grupa.Max(x => x.OcenaKoncowa)}");
     }
+
 
     /// <summary>
     /// Wyzwanie:
@@ -310,7 +314,13 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Wyzwanie01_StudenciZWiecejNizJednymAktywnymPrzedmiotem()
     {
-        throw Niezaimplementowano(nameof(Wyzwanie01_StudenciZWiecejNizJednymAktywnymPrzedmiotem));
+        return DaneUczelni.Studenci
+            .Join(DaneUczelni.Zapisy.Where(z => z.CzyAktywny), s=> s.Id, z => z.StudentId, (s, z ) => new {s.Imie, s.Nazwisko} )
+            .GroupBy(x => new {x.Imie, x.Nazwisko})
+            .Where(grupa => grupa.Count() > 1)
+            .Select(grupa => $"{grupa.Key.Imie} {grupa.Key.Nazwisko}, {grupa.Count()}");
+        
+        
     }
 
     /// <summary>
