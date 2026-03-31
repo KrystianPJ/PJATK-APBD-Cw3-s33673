@@ -359,8 +359,14 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Wyzwanie03_ProwadzacyISredniaOcenNaIchPrzedmiotach()
     {
-        throw Niezaimplementowano(nameof(Wyzwanie03_ProwadzacyISredniaOcenNaIchPrzedmiotach));
+        return DaneUczelni.Zapisy
+            .Where(z => z.OcenaKoncowa != null)
+            .Join(DaneUczelni.Przedmioty, z => z.PrzedmiotId, p => p.Id, (z, p) => new { p.ProwadzacyId, z.OcenaKoncowa })
+            .Join(DaneUczelni.Prowadzacy, zp => zp.ProwadzacyId, pr => pr.Id, (zp, pr) => new { pr.Imie, pr.Nazwisko, zp.OcenaKoncowa })
+            .GroupBy(x => new { x.Imie, x.Nazwisko })
+            .Select(grupa => $"{grupa.Key.Imie} {grupa.Key.Nazwisko}, {grupa.Average(x => x.OcenaKoncowa)}");
     }
+
 
     /// <summary>
     /// Wyzwanie:
