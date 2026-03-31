@@ -270,8 +270,12 @@ public sealed class ZadaniaLinq
     /// GROUP BY pr.Imie, pr.Nazwisko;
     /// </summary>
     public IEnumerable<string> Zadanie15_ProwadzacyILiczbaPrzedmiotow()
+  
     {
-        throw Niezaimplementowano(nameof(Zadanie15_ProwadzacyILiczbaPrzedmiotow));
+        return DaneUczelni.Prowadzacy
+            .GroupJoin(DaneUczelni.Przedmioty, pr => pr.Id, p => p.Id,
+                (pr, pg) => $"{pr.Imie} {pr.Nazwisko}, {pg.Count()}");
+
     }
 
     /// <summary>
